@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Hub | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg b1"></div>
+  <div class="bg b2"></div>
+
+  <header class="top">
+    <nav class="wrap nav">
+      <div class="logo-group">
+        <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
+      <button class="menu-btn" type="button">Menu</button>
+      <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="projects.html" class="dropbtn active">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="projects.html" class="active">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="projects/calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="projects/todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="projects/clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="projects/studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="sec">
+      <div class="head">
+        <span class="small">Interactive Lab</span>
+        <h1>Projects &amp; <span>Live Apps Hub</span></h1>
+        <p class="text">Every project below runs directly in your browser with real logic, keyboard support, and responsive layouts.</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div class="filters" id="hub-filters">
+          <button type="button" class="f-btn active" data-filter="all">All (4)</button>
+          <button type="button" class="f-btn" data-filter="utility">Utilities</button>
+          <button type="button" class="f-btn" data-filter="productivity">Productivity</button>
+          <button type="button" class="f-btn" data-filter="design">Design Tools</button>
+        </div>
+        <input type="text" id="hub-search" class="input-field" style="max-width:280px;" placeholder="Search apps or features...">
+      </div>
+
+      <div class="grid two" id="hub-grid">
+        <article class="project-card spotlight-card" data-category="utility" data-keywords="calculator scientific math trig history keyboard">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Utility</span>
+            <span class="status-pill"><span class="status-dot"></span>Rebuilt &amp; Fixed</span>
+          </div>
+          <h2 style="margin-top:14px;font-size:1.6rem;">Scientific Calculator Pro</h2>
+          <p style="margin-top:10px;">
+            A full expression-based scientific calculator with DEG/RAD modes, trigonometry, roots, powers, factorials, keyboard input, and clickable calculation history.
+          </p>
+          <div class="tags">
+            <span>Safe Math Parser</span>
+            <span>Keyboard Input</span>
+            <span>History Log</span>
+          </div>
+          <div class="btns">
+            <a href="projects/calculator.html" class="btn main-btn">Launch Calculator &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card" data-category="productivity" data-keywords="todo taskflow checklist priority filter search localstorage">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Productivity</span>
+            <span class="status-pill"><span class="status-dot"></span>Enhanced</span>
+          </div>
+          <h2 style="margin-top:14px;font-size:1.6rem;">TaskFlow Manager</h2>
+          <p style="margin-top:10px;">
+            Manage daily work with High/Medium/Low priorities, categories, instant search, status filters (All/Active/Done), inline task editing, and persistent storage.
+          </p>
+          <div class="tags">
+            <span>Priority Tags</span>
+            <span>Search &amp; Filter</span>
+            <span>Auto-Saved</span>
+          </div>
+          <div class="btns">
+            <a href="projects/todo.html" class="btn main-btn">Launch TaskFlow &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card" data-category="productivity" data-keywords="clock world timezone stopwatch lap pomodoro timer">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Productivity</span>
+            <span class="status-pill"><span class="status-dot"></span>3-in-1 Suite</span>
+          </div>
+          <h2 style="margin-top:14px;font-size:1.6rem;">ChronoSuite Time Hub</h2>
+          <p style="margin-top:10px;">
+            Switch effortlessly between a 12H/24H Live &amp; World Clock, a millisecond Lap Stopwatch, and a Pomodoro Focus Timer with a gentle completion chime.
+          </p>
+          <div class="tags">
+            <span>World Timezones</span>
+            <span>Lap Stopwatch</span>
+            <span>Focus Timer</span>
+          </div>
+          <div class="btns">
+            <a href="projects/clock.html" class="btn main-btn">Launch ChronoSuite &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card" data-category="design" data-keywords="color gradient studio palette css contrast generator">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Design Tool</span>
+            <span class="status-pill"><span class="status-dot"></span>New App</span>
+          </div>
+          <h2 style="margin-top:14px;font-size:1.6rem;">Color &amp; Gradient Studio</h2>
+          <p style="margin-top:10px;">
+            Build modern SaaS gradients visually, adjust angles, preview directly on a live UI card, switch curated presets, and copy production CSS in one click.
+          </p>
+          <div class="tags">
+            <span>Live UI Preview</span>
+            <span>Angle Slider</span>
+            <span>1-Click CSS Copy</span>
+          </div>
+          <div class="btns">
+            <a href="projects/studio.html" class="btn main-btn">Launch Studio &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>&copy; <span id="year"></span> Ajay Gaikwad</p>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    (function () {
+      let currentFilter = 'all';
+      const searchInput = document.getElementById('hub-search');
+      const cards = document.querySelectorAll('#hub-grid .project-card');
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        cards.forEach((card) => {
+          const matchesCat = currentFilter === 'all' || card.dataset.category === currentFilter;
+          const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const matchesQuery = !q || hay.includes(q);
+          card.style.display = matchesCat && matchesQuery ? 'block' : 'none';
+        });
+      }
+
+      document.querySelectorAll('#hub-filters .f-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#hub-filters .f-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>

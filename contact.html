@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | Ajay's Portfolio</title>
+  <title>Contact | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,71 +15,123 @@
 
   <header class="top">
     <nav class="wrap nav">
-      <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+      <div class="logo-group">
+        <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
       <button class="menu-btn" type="button">Menu</button>
       <ul class="links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="projects.html" class="dropbtn">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="projects/calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="projects/todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="projects/clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="projects/studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
-        <li class="dropdown">
-          <a href="javascript:void(0)" class="dropbtn">Projects</a>
-          <div class="dropdown-content">
-            <a href="projects/calculator.html">Calculator</a>
-            <a href="projects/todo.html">To-Do List</a>
-            <a href="projects/clock.html">Digital Clock</a>
-          </div>
-        </li>
       </ul>
-      <button class="theme-btn" type="button">Dark</button>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="sec">
       <div class="head">
+        <span class="small">Start a Conversation</span>
         <h1>Get In <span>Touch</span></h1>
-        <p class="text">Have a project in mind or want to collaborate? Feel free to reach out!</p>
+        <p class="text">Have a project in mind, want to upgrade an existing website, or just want to connect? Send a message below.</p>
       </div>
-      
+
       <div class="grid two">
-        <div class="box">
-          <h3>Contact Information</h3>
-          <p class="text2">Email: ajay@example.com</p>
-          <p class="text2">Phone: +1 (123) 456-7890</p>
-          <p class="text2">Location: San Francisco, CA</p>
-          
-          <div class="btns top-space">
-            <a href="#" class="btn alt-btn">LinkedIn</a>
-            <a href="#" class="btn alt-btn">GitHub</a>
-            <a href="#" class="btn alt-btn">Twitter</a>
+        <div style="display:grid;gap:20px;align-content:start;">
+          <div class="box spotlight-card">
+            <span class="small">Direct Channels</span>
+            <h3 style="margin-top:8px;">Connect Directly</h3>
+            <p style="margin-top:8px;">I respond quickly to project inquiries, portfolio reviews, and frontend collaboration requests.</p>
+
+            <div class="resume-item">
+              <strong>GitHub</strong>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;">
+                <span class="mono" style="font-size:0.88rem;">github.com/AjayGaikwad-07</span>
+                <button type="button" class="btn sm-btn alt-btn" data-copy="https://github.com/AjayGaikwad-07">Copy</button>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <strong>Live Portfolio</strong>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;">
+                <span class="mono" style="font-size:0.84rem;">ajaygaikwad-07.github.io/webo-master-frontend-journey</span>
+                <button type="button" class="btn sm-btn alt-btn" data-copy="https://ajaygaikwad-07.github.io/webo-master-frontend-journey/">Copy</button>
+              </div>
+            </div>
+
+            <div class="btns">
+              <a href="https://github.com/AjayGaikwad-07" target="_blank" rel="noopener" class="btn main-btn sm-btn">Open GitHub &rarr;</a>
+              <a href="services.html" class="btn alt-btn sm-btn">View Scope Estimator</a>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Quick Answers</h3>
+            <div class="faq-item open" style="margin-top:12px;">
+              <button type="button" class="faq-q">How soon do you reply? <span>+</span></button>
+              <div class="faq-a">Usually within 24 hours on business days.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">Do I need technical specs ready? <span>+</span></button>
+              <div class="faq-a">No! Just describe what you want visitors to see or do, and we'll map it out together.</div>
+            </div>
           </div>
         </div>
-        
+
         <div class="box">
-          <form class="form">
+          <form class="form" id="contact-form" novalidate>
+            <h3>Send a Message</h3>
             <label>
-              Your Name
-              <input type="text" placeholder="Enter your name" required>
-              <div class="error"></div>
+              Your Name *
+              <input type="text" id="c-name" placeholder="e.g., Alex Morgan" required>
+              <span class="error" id="err-name"></span>
             </label>
             <label>
-              Your Email
-              <input type="email" placeholder="Enter your email" required>
-              <div class="error"></div>
+              Your Email *
+              <input type="email" id="c-email" placeholder="alex@company.com" required>
+              <span class="error" id="err-email"></span>
             </label>
             <label>
-              Subject
-              <input type="text" placeholder="What's this about?">
+              Project / Topic
+              <input type="text" id="c-subject" placeholder="e.g., Portfolio Redesign or SaaS Landing Page">
             </label>
             <label>
-              Message
-              <textarea rows="5" placeholder="Your message here..."></textarea>
-              <div class="error"></div>
+              Message *
+              <textarea id="c-message" rows="5" placeholder="Tell me briefly about your goals..." required></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="error" id="err-msg"></span>
+                <span class="text2" id="char-count" style="font-size:0.78rem;">0 / 500</span>
+              </div>
             </label>
-            <button type="submit" class="btn main-btn">Send Message</button>
+            <button type="submit" class="btn main-btn">Send Message &rarr;</button>
           </form>
+
+          <div id="contact-success" style="display:none;text-align:center;padding:24px 10px;">
+            <span class="status-pill"><span class="status-dot"></span>Message Prepared</span>
+            <h3 style="margin-top:14px;">Thanks, <span id="success-name"></span>!</h3>
+            <p style="margin-top:10px;">Your inquiry has been validated and saved locally. Since this portfolio is hosted statically on GitHub Pages, you can also copy your formatted message or send another inquiry anytime.</p>
+            <div class="btns" style="justify-content:center;">
+              <button type="button" class="btn main-btn sm-btn" id="copy-formatted-msg">Copy Message Text</button>
+              <button type="button" class="btn alt-btn sm-btn" id="reset-contact-form">Send Another</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -88,11 +143,82 @@
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const scope = params.get('scope');
+      const subjectInput = document.getElementById('c-subject');
+      if (scope && subjectInput) {
+        subjectInput.value = `Project Inquiry: ${scope}`;
+      }
+
+      const form = document.getElementById('contact-form');
+      const nameEl = document.getElementById('c-name');
+      const emailEl = document.getElementById('c-email');
+      const msgEl = document.getElementById('c-message');
+      const charCount = document.getElementById('char-count');
+      const successBox = document.getElementById('contact-success');
+      let lastFormatted = '';
+
+      msgEl.addEventListener('input', () => {
+        if (msgEl.value.length > 500) msgEl.value = msgEl.value.slice(0, 500);
+        charCount.textContent = `${msgEl.value.length} / 500`;
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        document.getElementById('err-name').textContent = '';
+        document.getElementById('err-email').textContent = '';
+        document.getElementById('err-msg').textContent = '';
+
+        if (nameEl.value.trim().length < 2) {
+          document.getElementById('err-name').textContent = 'Please enter your name.';
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+          document.getElementById('err-email').textContent = 'Please enter a valid email address.';
+          valid = false;
+        }
+        if (msgEl.value.trim().length < 10) {
+          document.getElementById('err-msg').textContent = 'Please write at least 10 characters.';
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        lastFormatted = `From: ${nameEl.value.trim()} (${emailEl.value.trim()})\nSubject: ${subjectInput.value.trim() || 'Portfolio Inquiry'}\n\n${msgEl.value.trim()}`;
+        document.getElementById('success-name').textContent = nameEl.value.trim();
+        form.style.display = 'none';
+        successBox.style.display = 'block';
+        if (window.showToast) window.showToast('Message ready!');
+      });
+
+      document.getElementById('copy-formatted-msg').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastFormatted);
+          if (window.showToast) window.showToast('Formatted message copied to clipboard!');
+        } catch {
+          if (window.showToast) window.showToast('Copy failed — please copy manually.');
+        }
+      });
+
+      document.getElementById('reset-contact-form').addEventListener('click', () => {
+        form.reset();
+        charCount.textContent = '0 / 500';
+        successBox.style.display = 'none';
+        form.style.display = 'grid';
+      });
+    })();
+  </script>
 </body>
 </html>

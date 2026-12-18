@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me | Ajay's Portfolio</title>
+  <title>About Me | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,69 +15,168 @@
 
   <header class="top">
     <nav class="wrap nav">
-      <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+      <div class="logo-group">
+        <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
       <button class="menu-btn" type="button">Menu</button>
       <ul class="links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" class="active">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="projects.html" class="dropbtn">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="projects/calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="projects/todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="projects/clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="projects/studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li class="dropdown">
-          <a href="javascript:void(0)" class="dropbtn">Projects</a>
-          <div class="dropdown-content">
-            <a href="projects/calculator.html">Calculator</a>
-            <a href="projects/todo.html">To-Do List</a>
-            <a href="projects/clock.html">Digital Clock</a>
-          </div>
-        </li>
       </ul>
-      <button class="theme-btn" type="button">Dark</button>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="sec">
       <div class="head">
-        <h1>About <span>Me</span></h1>
-        <p class="text">Get to know more about who I am and what I do.</p>
+        <span class="small">Developer Profile</span>
+        <h1>About <span>Ajay Gaikwad</span></h1>
+        <p class="text">Combining clean visual design with reliable frontend engineering to build digital products that feel effortless to use.</p>
       </div>
-      
-      <div class="grid two">
-        <div class="box">
-          <h3>Who I Am</h3>
-          <p>I'm a passionate web developer with a focus on creating beautiful, functional, and user-friendly digital experiences. I love turning ideas into reality through code.</p>
-          <p>When I'm not coding, you can find me exploring new technologies, contributing to open source projects, or enjoying the outdoors.</p>
+
+      <!-- INTERACTIVE PROFILE TABS -->
+      <div class="tabs-bar" data-tab-group="about-tabs" style="margin-bottom:24px;">
+        <button type="button" class="tab-btn active" data-tab="story">My Story &amp; Approach</button>
+        <button type="button" class="tab-btn" data-tab="skills">Skills &amp; Tech Matrix</button>
+        <button type="button" class="tab-btn" data-tab="principles">Engineering Values</button>
+        <button type="button" class="tab-btn" data-tab="faq">Common Questions</button>
+      </div>
+
+      <!-- TAB 1: STORY -->
+      <div class="tab-panel active" data-tab-panel="about-tabs" data-tab-id="story">
+        <div class="grid two">
+          <div class="box spotlight-card">
+            <span class="small">Who I Am</span>
+            <h3 style="margin-top:8px;">Frontend Builder Focused on User Experience</h3>
+            <p style="margin-top:12px;">
+              I build responsive websites, interactive web applications, and modern SaaS-style user interfaces. My focus is making technology feel simple, fast, and intuitive—whether the visitor is a technical recruiter or a non-technical business owner.
+            </p>
+            <p style="margin-top:12px;">
+              I believe great software communicates clearly: crisp typography, instant feedback, zero broken flows, and thoughtful dark/light adaptability.
+            </p>
+            <div class="btns">
+              <a href="projects.html" class="btn main-btn sm-btn">See Live Work</a>
+              <a href="contact.html" class="btn alt-btn sm-btn">Message Me</a>
+            </div>
+          </div>
+
+          <div class="box spotlight-card">
+            <span class="small">Snapshot</span>
+            <h3 style="margin-top:8px;">At a Glance</h3>
+            <div class="resume-item">
+              <strong>Primary Focus</strong>
+              <p class="text2">Frontend Architecture, SaaS UI, Responsive Web Apps</p>
+            </div>
+            <div class="resume-item">
+              <strong>Core Stack</strong>
+              <p class="text2">HTML5, Modern CSS3, JavaScript (ES6+), React, TypeScript</p>
+            </div>
+            <div class="resume-item">
+              <strong>Deployment &amp; Versioning</strong>
+              <p class="text2">Git, GitHub Actions / GitHub Pages, Performance Auditing</p>
+            </div>
+          </div>
         </div>
-        <div class="box">
-          <h3>My Skills</h3>
-          <div class="skill">
-            <div class="skill-top">
-              <span>HTML/CSS</span>
-              <span>95%</span>
+      </div>
+
+      <!-- TAB 2: SKILLS -->
+      <div class="tab-panel" data-tab-panel="about-tabs" data-tab-id="skills">
+        <div class="grid two">
+          <div class="box spotlight-card">
+            <h3>Core Technical Proficiency</h3>
+            <div class="skill">
+              <div class="skill-top"><span>HTML5 &amp; Semantic Accessibility</span><span>95%</span></div>
+              <div class="bar"><div style="width:95%"></div></div>
             </div>
-            <div class="bar">
-              <div style="width: 95%"></div>
+            <div class="skill">
+              <div class="skill-top"><span>CSS3, Grid, Flexbox &amp; Design Systems</span><span>92%</span></div>
+              <div class="bar"><div style="width:92%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>JavaScript (ES6+, DOM, State, APIs)</span><span>88%</span></div>
+              <div class="bar"><div style="width:88%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>React &amp; Component Architecture</span><span>82%</span></div>
+              <div class="bar"><div style="width:82%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="skill-top"><span>Git, GitHub &amp; Static Deployment</span><span>85%</span></div>
+              <div class="bar"><div style="width:85%"></div></div>
             </div>
           </div>
-          <div class="skill">
-            <div class="skill-top">
-              <span>JavaScript</span>
-              <span>85%</span>
-            </div>
-            <div class="bar">
-              <div style="width: 85%"></div>
-            </div>
-          </div>
-          <div class="skill">
-            <div class="skill-top">
-              <span>React</span>
-              <span>80%</span>
-            </div>
-            <div class="bar">
-              <div style="width: 80%"></div>
+
+          <div class="box spotlight-card">
+            <h3>Tools &amp; Ecosystem</h3>
+            <p style="margin-top:8px;">Technologies I use daily to plan, design, test, and ship web products:</p>
+            <div class="tags">
+              <span>VS Code</span>
+              <span>GitHub Pages</span>
+              <span>Chrome DevTools</span>
+              <span>Responsive Testing</span>
+              <span>CSS Custom Properties</span>
+              <span>LocalStorage &amp; Web APIs</span>
+              <span>UI Prototyping</span>
+              <span>Accessibility (ARIA)</span>
+              <span>Lighthouse Optimization</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PRINCIPLES -->
+      <div class="tab-panel" data-tab-panel="about-tabs" data-tab-id="principles">
+        <div class="grid three">
+          <div class="box spotlight-card">
+            <span class="small">Principle 01</span>
+            <h3 style="margin-top:8px;">Clarity First</h3>
+            <p style="margin-top:10px;">Users shouldn't need a manual. Buttons, forms, and navigation should guide anyone intuitively from the first second.</p>
+          </div>
+          <div class="box spotlight-card">
+            <span class="small">Principle 02</span>
+            <h3 style="margin-top:8px;">Instant Feedback</h3>
+            <p style="margin-top:10px;">Every click, form submission, or theme switch responds smoothly with clear visual confirmation or toast notifications.</p>
+          </div>
+          <div class="box spotlight-card">
+            <span class="small">Principle 03</span>
+            <h3 style="margin-top:8px;">Zero Dead Ends</h3>
+            <p style="margin-top:10px;">No placeholder links or half-finished controls—every feature shipped works reliably on both desktop and mobile screens.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FAQ -->
+      <div class="tab-panel" data-tab-panel="about-tabs" data-tab-id="faq">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">Do you work with non-technical founders or small businesses? <span>+</span></button>
+          <div class="faq-a">Yes! I translate plain-English goals into clear layouts, interactive prototypes, and deployed websites without overwhelming jargon.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Can you redesign an existing slow or outdated website? <span>+</span></button>
+          <div class="faq-a">Absolutely. I audit broken interactions, fix responsive issues, modernize the visual system into a SaaS-grade UI, and deploy cleanly.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">How are your projects hosted and maintained? <span>+</span></button>
+          <div class="faq-a">Static portfolios and frontend apps can be hosted for free with HTTPS on GitHub Pages, Vercel, or Netlify with clean version control.</div>
         </div>
       </div>
     </section>
@@ -86,6 +188,9 @@
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>

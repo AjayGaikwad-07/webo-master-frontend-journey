@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog | Ajay's Portfolio</title>
+  <title>Blog &amp; Insights | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,58 +15,118 @@
 
   <header class="top">
     <nav class="wrap nav">
-      <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+      <div class="logo-group">
+        <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
       <button class="menu-btn" type="button">Menu</button>
       <ul class="links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="projects.html" class="dropbtn">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="projects/calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="projects/todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="projects/clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="projects/studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="blog.html" class="active">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li class="dropdown">
-          <a href="javascript:void(0)" class="dropbtn">Projects</a>
-          <div class="dropdown-content">
-            <a href="projects/calculator.html">Calculator</a>
-            <a href="projects/todo.html">To-Do List</a>
-            <a href="projects/clock.html">Digital Clock</a>
-          </div>
-        </li>
       </ul>
-      <button class="theme-btn" type="button">Dark</button>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="sec">
       <div class="head">
-        <h1>My <span>Blog</span></h1>
-        <p class="text">Thoughts, tutorials, and updates about my journey in web development.</p>
+        <span class="small">Writing &amp; Case Studies</span>
+        <h1>Engineering <span>Blog &amp; Notes</span></h1>
+        <p class="text">Plain-language breakdowns of how the interactive apps and SaaS UI patterns in this portfolio work.</p>
       </div>
-      
-      <div class="grid two">
-        <div class="box">
-          <h3>Building a Calculator with JavaScript</h3>
-          <p>Learn how I created an interactive calculator with pure JavaScript.</p>
-          <a href="#" class="read">Read more →</a>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div class="filters" id="blog-filters">
+          <button type="button" class="f-btn active" data-cat="all">All Posts</button>
+          <button type="button" class="f-btn" data-cat="javascript">JavaScript</button>
+          <button type="button" class="f-btn" data-cat="design">SaaS UI Design</button>
+          <button type="button" class="f-btn" data-cat="productivity">Productivity</button>
         </div>
-        <div class="box">
-          <h3>Creating a To-Do List App</h3>
-          <p>Discover the process behind building a persistent to-do list application.</p>
-          <a href="#" class="read">Read more →</a>
-        </div>
-        <div class="box">
-          <h3>Digital Clock with Animations</h3>
-          <p>How I implemented smooth animations in a real-time digital clock.</p>
-          <a href="#" class="read">Read more →</a>
-        </div>
-        <div class="box">
-          <h3>Responsive Design Principles</h3>
-          <p>Key concepts for creating websites that work on all devices.</p>
-          <a href="#" class="read">Read more →</a>
-        </div>
+        <input type="text" id="blog-search" class="input-field" style="max-width:280px;" placeholder="Search articles...">
+      </div>
+
+      <div class="grid two" id="blog-grid">
+        <article class="box spotlight-card" data-cat="javascript">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">JavaScript</span>
+            <span class="text2" style="font-size:0.82rem;">4 min read</span>
+          </div>
+          <h3 style="margin-top:12px;">Why Safe Math Parsing Beats eval() in Web Calculators</h3>
+          <p style="margin-top:8px;">How I rebuilt Scientific Calculator Pro using tokenization, operator precedence, and floating-point cleanup so expressions never break.</p>
+          <div class="btns">
+            <button type="button" class="btn sm-btn main-btn read-article-btn" data-article="calc">Read Full Article &rarr;</button>
+          </div>
+        </article>
+
+        <article class="box spotlight-card" data-cat="design">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">SaaS UI Design</span>
+            <span class="text2" style="font-size:0.82rem;">3 min read</span>
+          </div>
+          <h3 style="margin-top:12px;">Designing a Bento Grid That Non-Technical Visitors Understand</h3>
+          <p style="margin-top:8px;">Why hierarchy, live interactive widgets, and clear plain-English calls-to-action convert far better than static text walls.</p>
+          <div class="btns">
+            <button type="button" class="btn sm-btn main-btn read-article-btn" data-article="bento">Read Full Article &rarr;</button>
+          </div>
+        </article>
+
+        <article class="box spotlight-card" data-cat="productivity">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Productivity</span>
+            <span class="text2" style="font-size:0.82rem;">3 min read</span>
+          </div>
+          <h3 style="margin-top:12px;">Building Instant Task Persistence with LocalStorage</h3>
+          <p style="margin-top:8px;">Behind TaskFlow's priority tags, live search filtering, and zero-backend storage that remembers your tasks across reloads.</p>
+          <div class="btns">
+            <button type="button" class="btn sm-btn main-btn read-article-btn" data-article="todo">Read Full Article &rarr;</button>
+          </div>
+        </article>
+
+        <article class="box spotlight-card" data-cat="design">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">SaaS UI Design</span>
+            <span class="text2" style="font-size:0.82rem;">5 min read</span>
+          </div>
+          <h3 style="margin-top:12px;">CSS Tokens: One Theme System for Dark, Light &amp; Custom Accents</h3>
+          <p style="margin-top:8px;">How CSS custom properties allow a single click to retheme an entire multi-page portfolio and every embedded tool instantly.</p>
+          <div class="btns">
+            <button type="button" class="btn sm-btn main-btn read-article-btn" data-article="tokens">Read Full Article &rarr;</button>
+          </div>
+        </article>
       </div>
     </section>
   </main>
+
+  <!-- ARTICLE READER MODAL -->
+  <div class="modal-backdrop" id="article-modal">
+    <div class="modal-card" role="dialog" aria-labelledby="modal-article-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <span class="pill" id="modal-article-tag">Article</span>
+        <button type="button" class="btn sm-btn alt-btn" id="close-article-modal">Close &times;</button>
+      </div>
+      <h2 id="modal-article-title" style="font-size:1.8rem;"></h2>
+      <p class="text2" id="modal-article-meta" style="margin-top:6px;font-size:0.85rem;"></p>
+      <div id="modal-article-body" style="margin-top:18px;display:grid;gap:14px;color:var(--text-muted);line-height:1.75;"></div>
+    </div>
+  </div>
 
   <footer class="foot">
     <div class="wrap foot-in">
@@ -71,11 +134,105 @@
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script>
+    (function () {
+      const articles = {
+        calc: {
+          tag: 'JavaScript',
+          title: 'Why Safe Math Parsing Beats eval() in Web Calculators',
+          meta: '4 min read • Architecture & Security',
+          paragraphs: [
+            'Many beginner web calculators break as soon as you mix parentheses, chained operators, or trigonometry—or worse, they rely on JavaScript eval(), which creates security and error-handling headaches.',
+            'In Scientific Calculator Pro, inputs are parsed through a dedicated recursive-descent math parser. It handles operator precedence (multiplication and exponents before addition), parentheses, unary negation, factorials, and DEG/RAD trigonometric modes cleanly.',
+            'Finally, results pass through floating-point normalization (so 0.1 + 0.2 displays 0.3 instead of 0.30000000000000004, and cos(90°) returns 0), while every calculation is saved to a clickable history log.'
+          ]
+        },
+        bento: {
+          tag: 'SaaS UI Design',
+          title: 'Designing a Bento Grid That Non-Technical Visitors Understand',
+          meta: '3 min read • Product Thinking',
+          paragraphs: [
+            'Modern SaaS portfolios inspired by Linear, Vercel, and Stripe treat the visitor\'s attention with respect. Instead of forcing people to read five paragraphs before seeing what you can build, a Bento Grid organizes key proof points visually.',
+            'For non-technical clients, clarity matters more than jargon. Features like an interactive Scope Estimator, clear status indicators, and live working demos show value in seconds.',
+            'Pairing the grid with a global Ctrl+K Command Palette gives power users speed while keeping the main navigation simple for everyone else.'
+          ]
+        },
+        todo: {
+          tag: 'Productivity',
+          title: 'Building Instant Task Persistence with LocalStorage',
+          meta: '3 min read • Browser Storage',
+          paragraphs: [
+            'A task manager feels broken if your tasks vanish every time you refresh the tab. By storing structured task objects (text, priority, category, completion state, timestamp) in LocalStorage, TaskFlow keeps everything ready offline.',
+            'Adding live search, status filter tabs (All / Active / Done), and a visual completion bar turns a basic checklist into a practical daily workspace.'
+          ]
+        },
+        tokens: {
+          tag: 'SaaS UI Design',
+          title: 'CSS Tokens: One Theme System for Dark, Light & Custom Accents',
+          meta: '5 min read • Design Systems',
+          paragraphs: [
+            'By defining surface, border, text, and accent colors as CSS variables under :root and body.light, every card, button, modal, and embedded app automatically adapts when the user switches themes.',
+            'This keeps maintenance tiny: updating one variable updates the entire portfolio consistently across all pages and apps.'
+          ]
+        }
+      };
+
+      const modal = document.getElementById('article-modal');
+      const mTag = document.getElementById('modal-article-tag');
+      const mTitle = document.getElementById('modal-article-title');
+      const mMeta = document.getElementById('modal-article-meta');
+      const mBody = document.getElementById('modal-article-body');
+
+      document.querySelectorAll('.read-article-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const data = articles[btn.dataset.article];
+          if (!data) return;
+          mTag.textContent = data.tag;
+          mTitle.textContent = data.title;
+          mMeta.textContent = data.meta;
+          mBody.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
+          modal.classList.add('open');
+        });
+      });
+
+      document.getElementById('close-article-modal').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      let currentCat = 'all';
+      const searchInput = document.getElementById('blog-search');
+      const cards = document.querySelectorAll('#blog-grid article');
+
+      function filterPosts() {
+        const q = searchInput.value.trim().toLowerCase();
+        cards.forEach((card) => {
+          const catMatch = currentCat === 'all' || card.dataset.cat === currentCat;
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          card.style.display = catMatch && textMatch ? 'block' : 'none';
+        });
+      }
+
+      document.querySelectorAll('#blog-filters .f-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#blog-filters .f-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCat = btn.dataset.cat;
+          filterPosts();
+        });
+      });
+
+      searchInput.addEventListener('input', filterPosts);
+    })();
+  </script>
 </body>
 </html>

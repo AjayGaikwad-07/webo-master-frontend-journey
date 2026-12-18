@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Clock | Ajay's Portfolio</title>
+  <title>ChronoSuite | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/clock.css">
 </head>
@@ -13,49 +16,118 @@
 
   <header class="top">
     <nav class="wrap nav">
-      <a href="../index.html" class="logo">Ajay<span>.dev</span></a>
+      <div class="logo-group">
+        <a href="../index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
       <button class="menu-btn" type="button">Menu</button>
       <ul class="links">
         <li><a href="../index.html">Home</a></li>
         <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="../projects.html" class="dropbtn active">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="../projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="clock.html" class="active">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
         <li><a href="../resume.html">Resume</a></li>
         <li><a href="../blog.html">Blog</a></li>
         <li><a href="../contact.html">Contact</a></li>
-        <li class="dropdown">
-          <a href="javascript:void(0)" class="dropbtn">Projects</a>
-          <div class="dropdown-content">
-            <a href="calculator.html">Calculator</a>
-            <a href="todo.html">To-Do List</a>
-            <a href="clock.html" class="active">Digital Clock</a>
-          </div>
-        </li>
       </ul>
-      <button class="theme-btn" type="button">Dark</button>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="sec">
-      <div class="head">
-        <h1>Real-Time <span>Digital Clock</span></h1>
-        <p class="text">A beautiful clock with smooth animations showing the current time and date.</p>
+      <div class="head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+        <div>
+          <span class="small">Productivity Suite</span>
+          <h1>Chrono<span>Suite</span></h1>
+          <p class="text">World Clock with 12H/24H mode, millisecond Lap Stopwatch, and a Focus Timer with completion chime.</p>
+        </div>
+        <a href="../projects.html" class="btn alt-btn sm-btn">&larr; Back to Projects</a>
       </div>
-      
-      <div class="box big-box">
-        <div class="clock-container">
-          <div class="clock">
-            <span id="hours">00</span>
-            <span class="colon">:</span>
-            <span id="minutes">00</span>
-            <span class="colon">:</span>
-            <span id="seconds">00</span>
-            <span id="ampm">AM</span>
+
+      <div class="tabs-bar" data-tab-group="chrono" style="margin-bottom:20px;">
+        <button type="button" class="tab-btn active" data-tab="world">World Clock</button>
+        <button type="button" class="tab-btn" data-tab="stopwatch">Lap Stopwatch</button>
+        <button type="button" class="tab-btn" data-tab="timer">Focus Timer</button>
+      </div>
+
+      <!-- TAB 1: WORLD CLOCK -->
+      <div class="tab-panel active" data-tab-panel="chrono" data-tab-id="world">
+        <div class="box big-box clock-shell">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="pill">Local Time</span>
+            <button type="button" class="f-btn sm-btn active" id="format-toggle">12H Mode</button>
           </div>
-          <div class="date">
-            <span id="day">Monday</span>,
-            <span id="month">January</span>
-            <span id="day-number">1</span>,
-            <span id="year">2023</span>
+          <div class="clock-readout mono" id="main-clock">00:00:00 AM</div>
+          <div class="text2" id="main-date" style="font-size:1.05rem;">Loading date...</div>
+        </div>
+
+        <div class="grid two">
+          <div class="box spotlight-card">
+            <span class="small">Americas</span>
+            <h3 style="margin-top:6px;">New York (EST/EDT)</h3>
+            <div class="world-time mono" data-tz="America/New_York">--:--:--</div>
+          </div>
+          <div class="box spotlight-card">
+            <span class="small">Europe</span>
+            <h3 style="margin-top:6px;">London (GMT/BST)</h3>
+            <div class="world-time mono" data-tz="Europe/London">--:--:--</div>
+          </div>
+          <div class="box spotlight-card">
+            <span class="small">India</span>
+            <h3 style="margin-top:6px;">Mumbai / Delhi (IST)</h3>
+            <div class="world-time mono" data-tz="Asia/Kolkata">--:--:--</div>
+          </div>
+          <div class="box spotlight-card">
+            <span class="small">Asia Pacific</span>
+            <h3 style="margin-top:6px;">Tokyo (JST)</h3>
+            <div class="world-time mono" data-tz="Asia/Tokyo">--:--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: STOPWATCH -->
+      <div class="tab-panel" data-tab-panel="chrono" data-tab-id="stopwatch">
+        <div class="box clock-shell">
+          <span class="pill">Precision Stopwatch</span>
+          <div class="clock-readout mono" id="sw-display">00:00.00</div>
+          <div class="btns" style="justify-content:center;">
+            <button type="button" class="btn main-btn" id="sw-start">Start</button>
+            <button type="button" class="btn alt-btn" id="sw-lap" disabled>Lap</button>
+            <button type="button" class="btn alt-btn" id="sw-reset">Reset</button>
+          </div>
+          <div class="lap-list" id="sw-laps"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FOCUS TIMER -->
+      <div class="tab-panel" data-tab-panel="chrono" data-tab-id="timer">
+        <div class="box clock-shell">
+          <span class="pill">Pomodoro &amp; Custom Focus</span>
+          <div class="filters" style="justify-content:center;margin-top:16px;">
+            <button type="button" class="f-btn sm-btn active preset-btn" data-mins="25">25m Focus</button>
+            <button type="button" class="f-btn sm-btn preset-btn" data-mins="5">5m Break</button>
+            <button type="button" class="f-btn sm-btn preset-btn" data-mins="15">15m Long Break</button>
+          </div>
+          <div class="clock-readout mono" id="tm-display">25:00</div>
+          <div class="bar" style="max-width:420px;margin:0 auto 20px;">
+            <div id="tm-progress" style="width:100%"></div>
+          </div>
+          <div class="btns" style="justify-content:center;">
+            <button type="button" class="btn main-btn" id="tm-start">Start Focus</button>
+            <button type="button" class="btn alt-btn" id="tm-reset">Reset</button>
           </div>
         </div>
       </div>
@@ -67,7 +139,8 @@
       <p>&copy; <span id="year"></span> Ajay Gaikwad</p>
       <div class="foot-links">
         <a href="../index.html">Home</a>
-        <a href="../about.html">About</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../resume.html">Resume</a>
         <a href="../contact.html">Contact</a>
       </div>
     </div>

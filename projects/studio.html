@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color &amp; Gradient Studio | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .studio-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: start; }
+    .preview-canvas {
+      min-height: 290px; border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #ffffff; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      transition: background 0.25s ease;
+    }
+    .color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .color-box {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft);
+    }
+    .color-box input[type="color"] { width: 38px; height: 32px; border: none; background: transparent; cursor: pointer; }
+    .code-box {
+      margin-top: 16px; padding: 14px; border-radius: 12px;
+      background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+      font-size: 0.86rem; word-break: break-all;
+    }
+    body.light .code-box { background: rgba(15,23,42,0.06); }
+    @media (max-width: 900px) { .studio-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="bg b1"></div>
+  <div class="bg b2"></div>
+
+  <header class="top">
+    <nav class="wrap nav">
+      <div class="logo-group">
+        <a href="../index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
+      <button class="menu-btn" type="button">Menu</button>
+      <ul class="links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="../projects.html" class="dropbtn active">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="../projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="studio.html" class="active">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
+        <li><a href="../resume.html">Resume</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="sec">
+      <div class="head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+        <div>
+          <span class="small">Design Tool &bull; New App</span>
+          <h1>Color &amp; <span>Gradient Studio</span></h1>
+          <p class="text">Experiment with SaaS gradient palettes, preview them on a real UI card, and copy clean CSS in one click.</p>
+        </div>
+        <a href="../projects.html" class="btn alt-btn sm-btn">&larr; Back to Projects</a>
+      </div>
+
+      <div class="studio-grid">
+        <div class="box">
+          <h3>Controls &amp; Presets</h3>
+          <div class="color-row">
+            <label class="color-box">
+              <input type="color" id="c1" value="#0284c7">
+              <div>
+                <div style="font-size:0.78rem;" class="text2">Start Color</div>
+                <strong class="mono" id="c1-hex">#0284c7</strong>
+              </div>
+            </label>
+            <label class="color-box">
+              <input type="color" id="c2" value="#7c3aed">
+              <div>
+                <div style="font-size:0.78rem;" class="text2">End Color</div>
+                <strong class="mono" id="c2-hex">#7c3aed</strong>
+              </div>
+            </label>
+          </div>
+
+          <label style="display:grid;gap:6px;margin-top:10px;">
+            <span>Angle: <strong id="angle-val" class="mono">135&deg;</strong></span>
+            <input type="range" id="angle-range" min="0" max="360" value="135">
+          </label>
+
+          <div style="margin-top:18px;">
+            <span class="small">Curated SaaS Presets</span>
+            <div class="filters" style="margin-top:10px;" id="preset-list">
+              <button type="button" class="f-btn sm-btn" data-c1="#0284c7" data-c2="#7c3aed" data-angle="135">Linear Ocean</button>
+              <button type="button" class="f-btn sm-btn" data-c1="#ff8a3d" data-c2="#f43f5e" data-angle="135">Sunset Glow</button>
+              <button type="button" class="f-btn sm-btn" data-c1="#10b981" data-c2="#06b6d4" data-angle="120">Mint Pulse</button>
+              <button type="button" class="f-btn sm-btn" data-c1="#1e293b" data-c2="#0f172a" data-angle="160">Obsidian Dark</button>
+            </div>
+          </div>
+
+          <div class="code-box mono" id="css-output"></div>
+          <div class="btns">
+            <button type="button" class="btn main-btn sm-btn" id="copy-css-btn">Copy CSS</button>
+            <button type="button" class="btn alt-btn sm-btn" id="random-btn">Randomize</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3>Live SaaS UI Card Preview</h3>
+            <span class="pill" id="contrast-badge">Readable</span>
+          </div>
+          <div class="preview-canvas" id="preview-canvas">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.2);font-size:0.8rem;font-weight:700;">PRO PLAN</span>
+              <span class="mono" style="font-size:0.85rem;opacity:0.9;">v2.0</span>
+            </div>
+            <div>
+              <h2 style="font-size:2rem;line-height:1.1;">Launch Beautiful Interfaces Faster</h2>
+              <p style="margin-top:10px;opacity:0.92;font-size:0.95rem;">Live background gradient preview with automatic brightness contrast feedback for crisp typography.</p>
+            </div>
+            <div>
+              <span style="display:inline-block;padding:10px 18px;border-radius:999px;background:#ffffff;color:#0f172a;font-weight:700;font-size:0.9rem;">Get Started &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>&copy; <span id="year"></span> Ajay Gaikwad</p>
+      <div class="foot-links">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    (function () {
+      const c1 = document.getElementById('c1');
+      const c2 = document.getElementById('c2');
+      const angle = document.getElementById('angle-range');
+      const c1Hex = document.getElementById('c1-hex');
+      const c2Hex = document.getElementById('c2-hex');
+      const angleVal = document.getElementById('angle-val');
+      const canvas = document.getElementById('preview-canvas');
+      const cssOut = document.getElementById('css-output');
+      const contrastBadge = document.getElementById('contrast-badge');
+
+      function luminance(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        const r = ((n >> 16) & 255) / 255;
+        const g = ((n >> 8) & 255) / 255;
+        const b = (n & 255) / 255;
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+
+      function render() {
+        const grad = `linear-gradient(${angle.value}deg, ${c1.value}, ${c2.value})`;
+        canvas.style.background = grad;
+        c1Hex.textContent = c1.value;
+        c2Hex.textContent = c2.value;
+        angleVal.textContent = `${angle.value}°`;
+        cssOut.textContent = `background: ${grad};`;
+
+        const avgLum = (luminance(c1.value) + luminance(c2.value)) / 2;
+        const useDarkText = avgLum > 0.62;
+        canvas.style.color = useDarkText ? '#0f172a' : '#ffffff';
+        contrastBadge.textContent = useDarkText ? 'Light Surface (Dark Text)' : 'Dark Surface (White Text)';
+      }
+
+      [c1, c2, angle].forEach((el) => el.addEventListener('input', render));
+
+      document.querySelectorAll('#preset-list button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          c1.value = btn.dataset.c1;
+          c2.value = btn.dataset.c2;
+          angle.value = btn.dataset.angle;
+          render();
+        });
+      });
+
+      document.getElementById('random-btn').addEventListener('click', () => {
+        const randHex = () => '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
+        c1.value = randHex();
+        c2.value = randHex();
+        angle.value = Math.floor(Math.random() * 361);
+        render();
+      });
+
+      document.getElementById('copy-css-btn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cssOut.textContent);
+          if (window.showToast) window.showToast('Gradient CSS copied!');
+        } catch {
+          if (window.showToast) window.showToast('Copy failed');
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

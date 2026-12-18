@@ -1,151 +1,178 @@
-document.addEventListener('DOMContentLoaded', function() {
-  const todoInput = document.getElementById('todo-input');
-  const addBtn = document.getElementById('add-btn');
-  const todoList = document.getElementById('todo-list');
-  const taskCount = document.getElementById('task-count');
-  const clearAllBtn = document.getElementById('clear-all');
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('todo-form');
+  const input = document.getElementById('todo-input');
+  const prioSelect = document.getElementById('todo-priority');
+  const catSelect = document.getElementById('todo-category');
+  const listEl = document.getElementById('todo-list');
+  const searchEl = document.getElementById('todo-search');
+  const summaryEl = document.getElementById('stat-summary');
+  const percentEl = document.getElementById('stat-percent');
+  const progressFill = document.getElementById('todo-progress-fill');
 
-  // Load tasks from localStorage
-  let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
-  renderTasks();
+  let tasks = JSON.parse(localStorage.getItem('taskflow_tasks_v2') || '[]');
+  let filter = 'all';
 
-  // Add new task
-  addBtn.addEventListener('click', addTask);
-  todoInput.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') addTask();
-  });
-
-  function addTask() {
-    const taskText = todoInput.value.trim();
-    if (taskText) {
-      const newTask = {
-        id: Date.now(),
-        text: taskText,
-        completed: false,
-        createdAt: new Date().toISOString()
-      };
-      
-      // Add animation
-      const taskItem = createTaskElement(newTask);
-      taskItem.style.opacity = '0';
-      taskItem.style.transform = 'translateY(20px)';
-      todoList.prepend(taskItem);
-      
-      setTimeout(() => {
-        taskItem.style.opacity = '1';
-        taskItem.style.transform = 'translateY(0)';
-      }, 10);
-      
-      tasks.unshift(newTask);
-      saveTasks();
-      updateTaskCount();
-      todoInput.value = '';
-      todoInput.focus();
-    }
+  if (tasks.length === 0) {
+    tasks = [
+      { id: 1, text: 'Review redesigned SaaS portfolio pages', priority: 'high', category: 'Work', completed: true },
+      { id: 2, text: 'Test Scientific Calculator DEG/RAD trigonometry', priority: 'medium', category: 'Design', completed: false },
+      { id: 3, text: 'Export PDF Resume from Resume tab', priority: 'low', category: 'Personal', completed: false }
+    ];
+    save();
   }
 
-  function createTaskElement(task) {
-    const li = document.createElement('li');
-    li.className = 'todo-item';
-    li.dataset.id = task.id;
-    
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.className = 'todo-checkbox';
-    checkbox.checked = task.completed;
-    checkbox.addEventListener('change', toggleTask);
-    
-    const span = document.createElement('span');
-    span.className = 'todo-text';
-    span.textContent = task.text;
-    if (task.completed) li.classList.add('completed');
-    
-    const deleteBtn = document.createElement('button');
-    deleteBtn.className = 'delete-btn';
-    deleteBtn.innerHTML = '&times;';
-    deleteBtn.addEventListener('click', deleteTask);
-    
-    li.appendChild(checkbox);
-    li.appendChild(span);
-    li.appendChild(deleteBtn);
-    
-    return li;
+  function save() {
+    localStorage.setItem('taskflow_tasks_v2', JSON.stringify(tasks));
   }
 
-  function renderTasks() {
-    todoList.innerHTML = '';
-    tasks.forEach(task => {
-      const li = createTaskElement(task);
-      todoList.appendChild(li);
+  function updateStats() {
+    const total = tasks.length;
+    const done = tasks.filter((t) => t.completed).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    summaryEl.textContent = `${done} of ${total} completed`;
+    percentEl.textContent = `(${pct}%)`;
+    progressFill.style.width = `${pct}%`;
+  }
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const visible = tasks.filter((t) => {
+      const statusOk =
+        filter === 'all' ||
+        (filter === 'active' && !t.completed) ||
+        (filter === 'completed' && t.completed);
+      const searchOk = !q || t.text.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+      return statusOk && searchOk;
     });
-    updateTaskCount();
-  }
 
-  function toggleTask(e) {
-    const taskId = parseInt(e.target.parentElement.dataset.id);
-    const task = tasks.find(task => task.id === taskId);
-    if (task) {
-      task.completed = e.target.checked;
-      saveTasks();
-      e.target.parentElement.classList.toggle('completed', task.completed);
-      updateTaskCount();
+    listEl.innerHTML = '';
+    if (visible.length === 0) {
+      listEl.innerHTML = '<li class="text2" style="padding:18px;text-align:center;">No tasks match this view.</li>';
+      updateStats();
+      return;
     }
-  }
 
-  function deleteTask(e) {
-    const taskId = parseInt(e.target.parentElement.dataset.id);
-    const taskIndex = tasks.findIndex(task => task.id === taskId);
-    
-    if (taskIndex !== -1) {
-      // Add removal animation
-      const taskElement = e.target.parentElement;
-      taskElement.style.transform = 'translateX(-100%)';
-      taskElement.style.opacity = '0';
-      
-      setTimeout(() => {
-        tasks.splice(taskIndex, 1);
-        saveTasks();
-        renderTasks();
-      }, 300);
-    }
-  }
+    visible.forEach((task) => {
+      const li = document.createElement('li');
+      li.className = `todo-item${task.completed ? ' completed' : ''}`;
 
-  clearAllBtn.addEventListener('click', function() {
-    if (tasks.length > 0 && confirm('Are you sure you want to delete all tasks?')) {
-      // Add clear all animation
-      const items = todoList.querySelectorAll('.todo-item');
-      items.forEach((item, index) => {
-        setTimeout(() => {
-          item.style.transform = 'translateX(-100%)';
-          item.style.opacity = '0';
-        }, index * 100);
+      const left = document.createElement('div');
+      left.className = 'todo-left';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'todo-checkbox';
+      cb.checked = task.completed;
+      cb.addEventListener('change', () => {
+        task.completed = cb.checked;
+        save();
+        render();
       });
-      
-      setTimeout(() => {
-        tasks = [];
-        saveTasks();
-        renderTasks();
-      }, tasks.length * 100);
-    }
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'todo-text';
+      textSpan.textContent = task.text;
+
+      left.appendChild(cb);
+      left.appendChild(textSpan);
+
+      const meta = document.createElement('div');
+      meta.className = 'todo-meta';
+
+      const catPill = document.createElement('span');
+      catPill.className = 'pill';
+      catPill.textContent = task.category;
+
+      const prioPill = document.createElement('span');
+      prioPill.className = `prio-badge prio-${task.priority}`;
+      prioPill.textContent = task.priority;
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'icon-btn';
+      editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', () => {
+        const updated = prompt('Edit task:', task.text);
+        if (updated !== null && updated.trim()) {
+          task.text = updated.trim();
+          save();
+          render();
+        }
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'icon-btn';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', () => {
+        tasks = tasks.filter((t) => t.id !== task.id);
+        save();
+        render();
+      });
+
+      meta.appendChild(catPill);
+      meta.appendChild(prioPill);
+      meta.appendChild(editBtn);
+      meta.appendChild(delBtn);
+
+      li.appendChild(left);
+      li.appendChild(meta);
+      listEl.appendChild(li);
+    });
+
+    updateStats();
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.unshift({
+      id: Date.now(),
+      text,
+      priority: prioSelect.value,
+      category: catSelect.value,
+      completed: false
+    });
+    save();
+    input.value = '';
+    render();
+    if (window.showToast) window.showToast('Task added');
   });
 
-  function updateTaskCount() {
-    const totalTasks = tasks.length;
-    const completedTasks = tasks.filter(task => task.completed).length;
-    taskCount.textContent = `${completedTasks} of ${totalTasks} tasks`;
-    
-    // Update progress bar
-    const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
-    document.documentElement.style.setProperty('--progress', `${progress}%`);
-    
-    // Animation for task count update
-    taskCount.style.transform = 'scale(1.1)';
-    setTimeout(() => {
-      taskCount.style.transform = 'scale(1)';
-    }, 200);
-  }
+  document.querySelectorAll('#todo-filters .f-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#todo-filters .f-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      filter = btn.dataset.filter;
+      render();
+    });
+  });
 
-  function saveTasks() {
-    localStorage.setItem('tasks', JSON.stringify(tasks));
-  }
+  searchEl.addEventListener('input', render);
+
+  document.getElementById('clear-completed-btn').addEventListener('click', () => {
+    tasks = tasks.filter((t) => !t.completed);
+    save();
+    render();
+  });
+
+  document.getElementById('clear-all-btn').addEventListener('click', () => {
+    if (tasks.length === 0) return;
+    tasks = [];
+    save();
+    render();
+  });
+
+  document.getElementById('seed-tasks-btn').addEventListener('click', () => {
+    tasks = [
+      { id: Date.now() + 1, text: 'Finalize client hero copy & CTA', priority: 'high', category: 'Work', completed: false },
+      { id: Date.now() + 2, text: 'Generate brand gradient in Studio', priority: 'medium', category: 'Design', completed: false },
+      { id: Date.now() + 3, text: 'Complete 25m Pomodoro focus sprint', priority: 'low', category: 'Learning', completed: true }
+    ];
+    save();
+    render();
+  });
+
+  render();
 });

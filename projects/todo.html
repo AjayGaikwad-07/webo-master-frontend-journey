@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>To-Do List | Ajay's Portfolio</title>
+  <title>TaskFlow Manager | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/todo.css">
 </head>
@@ -13,46 +16,92 @@
 
   <header class="top">
     <nav class="wrap nav">
-      <a href="../index.html" class="logo">Ajay<span>.dev</span></a>
+      <div class="logo-group">
+        <a href="../index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
       <button class="menu-btn" type="button">Menu</button>
       <ul class="links">
         <li><a href="../index.html">Home</a></li>
         <li><a href="../about.html">About</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="../projects.html" class="dropbtn active">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="../projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="todo.html" class="active">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
         <li><a href="../resume.html">Resume</a></li>
         <li><a href="../blog.html">Blog</a></li>
         <li><a href="../contact.html">Contact</a></li>
-        <li class="dropdown">
-          <a href="javascript:void(0)" class="dropbtn">Projects</a>
-          <div class="dropdown-content">
-            <a href="calculator.html">Calculator</a>
-            <a href="todo.html" class="active">To-Do List</a>
-            <a href="clock.html">Digital Clock</a>
-          </div>
-        </li>
       </ul>
-      <button class="theme-btn" type="button">Dark</button>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
     </nav>
   </header>
 
   <main class="wrap">
     <section class="sec">
-      <div class="head">
-        <h1>Interactive <span>To-Do List</span></h1>
-        <p class="text">Manage your tasks with this simple yet powerful to-do list application.</p>
+      <div class="head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+        <div>
+          <span class="small">Productivity App</span>
+          <h1>TaskFlow <span>Manager</span></h1>
+          <p class="text">Organize tasks by priority and category with instant search, inline editing, and automatic browser persistence.</p>
+        </div>
+        <a href="../projects.html" class="btn alt-btn sm-btn">&larr; Back to Projects</a>
       </div>
-      
-      <div class="box big-box">
-        <div class="todo-container">
-          <div class="todo-header">
-            <input type="text" id="todo-input" placeholder="Add new task...">
-            <button id="add-btn" class="btn main-btn">Add</button>
+
+      <div class="box big-box todo-shell">
+        <!-- STATS BAR -->
+        <div class="todo-stats">
+          <div>
+            <strong id="stat-summary">0 of 0 completed</strong>
+            <span class="text2" id="stat-percent" style="margin-left:8px;font-size:0.85rem;">(0%)</span>
           </div>
-          <ul id="todo-list"></ul>
-          <div class="todo-footer">
-            <span id="task-count">0 tasks</span>
-            <button id="clear-all" class="btn alt-btn">Clear All</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sm-btn alt-btn" id="seed-tasks-btn">Load Samples</button>
+            <button type="button" class="btn sm-btn alt-btn" id="clear-completed-btn">Clear Done</button>
+            <button type="button" class="btn sm-btn alt-btn" id="clear-all-btn">Clear All</button>
           </div>
         </div>
+        <div class="bar" style="margin-bottom:20px;">
+          <div id="todo-progress-fill" style="width:0%"></div>
+        </div>
+
+        <!-- ADD TASK FORM -->
+        <form class="todo-compose" id="todo-form">
+          <input type="text" id="todo-input" class="input-field" placeholder="What needs to be done?" required>
+          <select id="todo-priority" class="input-field todo-select" aria-label="Priority">
+            <option value="high">High Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+          <select id="todo-category" class="input-field todo-select" aria-label="Category">
+            <option value="Work">Work</option>
+            <option value="Design">Design</option>
+            <option value="Learning">Learning</option>
+            <option value="Personal">Personal</option>
+          </select>
+          <button type="submit" class="btn main-btn">Add Task</button>
+        </form>
+
+        <!-- FILTER & SEARCH -->
+        <div class="todo-toolbar">
+          <div class="filters" id="todo-filters">
+            <button type="button" class="f-btn sm-btn active" data-filter="all">All</button>
+            <button type="button" class="f-btn sm-btn" data-filter="active">Active</button>
+            <button type="button" class="f-btn sm-btn" data-filter="completed">Completed</button>
+          </div>
+          <input type="text" id="todo-search" class="input-field" style="max-width:250px;" placeholder="Filter tasks...">
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
       </div>
     </section>
   </main>
@@ -62,7 +111,8 @@
       <p>&copy; <span id="year"></span> Ajay Gaikwad</p>
       <div class="foot-links">
         <a href="../index.html">Home</a>
-        <a href="../about.html">About</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../resume.html">Resume</a>
         <a href="../contact.html">Contact</a>
       </div>
     </div>

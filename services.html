@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services &amp; Estimator | Ajay Gaikwad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .est-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+    .est-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-soft); cursor: pointer; transition: 0.2s ease;
+    }
+    .est-option:hover { border-color: var(--border-strong); }
+    .est-option.selected { border-color: var(--accent); background: var(--accent-glow); }
+    .est-summary { position: sticky; top: 96px; }
+    .est-price { font-family: "Space Grotesk", sans-serif; font-size: 2.3rem; font-weight: 700; color: var(--accent); }
+    @media (max-width: 900px) { .est-grid { grid-template-columns: 1fr; } .est-summary { position: static; } }
+  </style>
+</head>
+<body>
+  <div class="bg b1"></div>
+  <div class="bg b2"></div>
+
+  <header class="top">
+    <nav class="wrap nav">
+      <div class="logo-group">
+        <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
+      <button class="menu-btn" type="button">Menu</button>
+      <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li class="dropdown">
+          <a href="projects.html" class="dropbtn">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="projects/calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="projects/todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="projects/clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="projects/studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="sec">
+      <div class="head">
+        <span class="small">SaaS Capabilities</span>
+        <h1>Services &amp; <span>Project Estimator</span></h1>
+        <p class="text">Plain-English packages and an interactive scope planner so you know exactly what gets built and how long it takes.</p>
+      </div>
+
+      <!-- SERVICES CARDS -->
+      <div class="grid three">
+        <div class="box spotlight-card">
+          <span class="small">01 / Landing &amp; Brand</span>
+          <h3 style="margin-top:8px;">SaaS Marketing Sites</h3>
+          <p style="margin-top:10px;">High-converting product pages with responsive grids, dark/light themes, clear copy hierarchy, and fast load times.</p>
+          <ul class="list">
+            <li>Mobile-first responsive layout</li>
+            <li>SEO meta &amp; clean semantics</li>
+            <li>GitHub Pages / Vercel launch</li>
+          </ul>
+        </div>
+
+        <div class="box spotlight-card">
+          <span class="small">02 / Web Applications</span>
+          <h3 style="margin-top:8px;">Interactive Tools &amp; Dashboards</h3>
+          <p style="margin-top:10px;">Calculators, task boards, timers, visual studios, and custom browser tools with real state and local persistence.</p>
+          <ul class="list">
+            <li>Zero-reload interactive UI</li>
+            <li>Keyboard &amp; touch friendly</li>
+            <li>Clean modular JavaScript</li>
+          </ul>
+        </div>
+
+        <div class="box spotlight-card">
+          <span class="small">03 / UI Modernization</span>
+          <h3 style="margin-top:8px;">Portfolio &amp; App Redesigns</h3>
+          <p style="margin-top:10px;">Turn static, outdated, or buggy pages into modern glassmorphic SaaS interfaces with bug-free flows.</p>
+          <ul class="list">
+            <li>Bug fixes &amp; UX audit</li>
+            <li>Design system &amp; theme tokens</li>
+            <li>Interactive modals &amp; tabs</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SCOPE ESTIMATOR -->
+      <div class="head" style="margin-top:56px;">
+        <span class="small">Interactive Planner</span>
+        <h2>Estimate Your <span>Project Scope</span></h2>
+        <p class="text">Select the type of site and features you want—no technical knowledge needed.</p>
+      </div>
+
+      <div class="est-grid">
+        <div class="box">
+          <h3>1. Choose Project Type</h3>
+          <div style="display:grid;gap:10px;margin-top:14px;" id="est-types">
+            <div class="est-option selected" data-type="Portfolio / Personal Brand" data-days="5" data-base="400">
+              <div>
+                <strong>SaaS Portfolio / Personal Brand</strong>
+                <div class="text2" style="font-size:0.85rem;">Multi-page site with dark/light theme &amp; live deployment</div>
+              </div>
+              <span class="pill">~5 days</span>
+            </div>
+            <div class="est-option" data-type="Business / Product Landing" data-days="7" data-base="700">
+              <div>
+                <strong>Business or SaaS Product Landing</strong>
+                <div class="text2" style="font-size:0.85rem;">Conversion hero, feature bento grid, pricing &amp; FAQ</div>
+              </div>
+              <span class="pill">~7 days</span>
+            </div>
+            <div class="est-option" data-type="Interactive Web App" data-days="12" data-base="1200">
+              <div>
+                <strong>Custom Interactive Web App</strong>
+                <div class="text2" style="font-size:0.85rem;">Dashboards, calculators, planners, or browser productivity tools</div>
+              </div>
+              <span class="pill">~12 days</span>
+            </div>
+          </div>
+
+          <h3 style="margin-top:26px;">2. Add Interactive Extras</h3>
+          <div style="display:grid;gap:10px;margin-top:14px;" id="est-addons">
+            <label class="est-option">
+              <div>
+                <strong>Dark &amp; Light Theme Switcher</strong>
+                <div class="text2" style="font-size:0.85rem;">Instant theme persistence across all pages</div>
+              </div>
+              <input type="checkbox" class="addon-check" data-label="Dark/Light Theme" data-days="1" data-cost="100" checked>
+            </label>
+            <label class="est-option">
+              <div>
+                <strong>Interactive Contact &amp; Lead Form</strong>
+                <div class="text2" style="font-size:0.85rem;">Validated form + one-click copy &amp; mailto fallback</div>
+              </div>
+              <input type="checkbox" class="addon-check" data-label="Interactive Contact Form" data-days="1" data-cost="120" checked>
+            </label>
+            <label class="est-option">
+              <div>
+                <strong>Custom Mini-App or Calculator Widget</strong>
+                <div class="text2" style="font-size:0.85rem;">Tailored interactive tool embedded for visitors</div>
+              </div>
+              <input type="checkbox" class="addon-check" data-label="Custom Interactive Tool" data-days="3" data-cost="350">
+            </label>
+            <label class="est-option">
+              <div>
+                <strong>Printable PDF Resume / Brochure View</strong>
+                <div class="text2" style="font-size:0.85rem;">Clean 1-click browser print-to-PDF layout</div>
+              </div>
+              <input type="checkbox" class="addon-check" data-label="PDF Print Layout" data-days="1" data-cost="80">
+            </label>
+          </div>
+        </div>
+
+        <div class="box est-summary spotlight-card">
+          <span class="small">Live Estimate Summary</span>
+          <h3 style="margin-top:8px;" id="sum-title">Portfolio / Personal Brand</h3>
+          <div class="est-price" id="sum-cost" style="margin-top:12px;">$620</div>
+          <div class="text2" id="sum-days">Estimated Delivery: ~7 working days</div>
+
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+            <strong style="font-size:0.9rem;">Included Deliverables:</strong>
+            <ul class="list" id="sum-list" style="font-size:0.9rem;"></ul>
+          </div>
+
+          <div class="btns">
+            <a href="contact.html" id="est-cta" class="btn main-btn" style="width:100%;">Request This Scope &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-STEP PROCESS -->
+      <div class="head" style="margin-top:56px;">
+        <span class="small">How It Works</span>
+        <h2>Simple 4-Step <span>Delivery Flow</span></h2>
+      </div>
+      <div class="grid two">
+        <div class="box spotlight-card">
+          <span class="mono accent-text">STEP 01</span>
+          <h3 style="margin-top:6px;">Discovery &amp; Goals</h3>
+          <p style="margin-top:8px;">We align on your audience, content, and key actions in plain English—no confusing technical specs.</p>
+        </div>
+        <div class="box spotlight-card">
+          <span class="mono accent-text">STEP 02</span>
+          <h3 style="margin-top:6px;">Design System &amp; Layout</h3>
+          <p style="margin-top:8px;">I establish typography, color tokens, responsive grid structure, and interactive card components.</p>
+        </div>
+        <div class="box spotlight-card">
+          <span class="mono accent-text">STEP 03</span>
+          <h3 style="margin-top:6px;">Interactive Build &amp; QA</h3>
+          <p style="margin-top:8px;">Every button, tab, form, and embedded tool is built and tested across desktop and mobile sizes.</p>
+        </div>
+        <div class="box spotlight-card">
+          <span class="mono accent-text">STEP 04</span>
+          <h3 style="margin-top:6px;">Live Hosting &amp; Handoff</h3>
+          <p style="margin-top:8px;">Published live with HTTPS on GitHub Pages (or your domain) with clean source code you own 100%.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>&copy; <span id="year"></span> Ajay Gaikwad</p>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    (function () {
+      let selectedType = { name: 'Portfolio / Personal Brand', days: 5, base: 400 };
+      const typeCards = document.querySelectorAll('#est-types .est-option');
+      const addonChecks = document.querySelectorAll('.addon-check');
+      const sumTitle = document.getElementById('sum-title');
+      const sumCost = document.getElementById('sum-cost');
+      const sumDays = document.getElementById('sum-days');
+      const sumList = document.getElementById('sum-list');
+      const estCta = document.getElementById('est-cta');
+
+      function updateEstimate() {
+        let totalCost = selectedType.base;
+        let totalDays = selectedType.days;
+        const items = ['Responsive Multi-Device Build', 'GitHub Pages Live Hosting'];
+
+        addonChecks.forEach((chk) => {
+          const row = chk.closest('.est-option');
+          row.classList.toggle('selected', chk.checked);
+          if (chk.checked) {
+            totalCost += Number(chk.dataset.cost);
+            totalDays += Number(chk.dataset.days);
+            items.push(chk.dataset.label);
+          }
+        });
+
+        sumTitle.textContent = selectedType.name;
+        sumCost.textContent = `$${totalCost.toLocaleString()}`;
+        sumDays.textContent = `Estimated Delivery: ~${totalDays} working days`;
+        sumList.innerHTML = items.map((i) => `<li>${i}</li>`).join('');
+        estCta.href = `contact.html?scope=${encodeURIComponent(selectedType.name + ' ($' + totalCost + ')')}`;
+      }
+
+      typeCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          typeCards.forEach((c) => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedType = {
+            name: card.dataset.type,
+            days: Number(card.dataset.days),
+            base: Number(card.dataset.base)
+          };
+          updateEstimate();
+        });
+      });
+
+      addonChecks.forEach((chk) => chk.addEventListener('change', updateEstimate));
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>

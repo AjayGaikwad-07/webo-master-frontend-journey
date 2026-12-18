@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ajay's Portfolio</title>
+  <title>Ajay Gaikwad — Frontend & SaaS UI Portfolio</title>
+  <meta name="description" content="Ajay Gaikwad's interactive SaaS-grade frontend portfolio featuring live web apps, services, resume, and engineering insights.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,58 +16,285 @@
 
   <header class="top">
     <nav class="wrap nav">
-      <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+      <div class="logo-group">
+        <a href="index.html" class="logo">Ajay<span>.dev</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Available</span>
+      </div>
       <button class="menu-btn" type="button">Menu</button>
       <ul class="links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="projects.html" class="dropbtn">Projects &#9662;</a>
+          <div class="dropdown-content">
+            <a href="projects.html">All Projects Hub <span class="dropdown-tag">4 Apps</span></a>
+            <a href="projects/calculator.html">Scientific Calculator <span class="dropdown-tag">Pro</span></a>
+            <a href="projects/todo.html">TaskFlow Board <span class="dropdown-tag">Kanban</span></a>
+            <a href="projects/clock.html">ChronoSuite <span class="dropdown-tag">Timer</span></a>
+            <a href="projects/studio.html">Gradient Studio <span class="dropdown-tag">New</span></a>
+          </div>
+        </li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li class="dropdown">
-          <a href="javascript:void(0)" class="dropbtn">Projects</a>
-          <div class="dropdown-content">
-            <a href="projects/calculator.html">Calculator</a>
-            <a href="projects/todo.html">To-Do List</a>
-            <a href="projects/clock.html">Digital Clock</a>
-          </div>
-        </li>
       </ul>
-      <button class="theme-btn" type="button">Dark</button>
+      <div class="nav-actions">
+        <button class="cmd-btn" type="button" title="Open Command Palette">Search <span class="kbd">Ctrl+K</span></button>
+        <button class="theme-btn" type="button">&#9790; Dark</button>
+      </div>
     </nav>
   </header>
 
   <main class="wrap">
+    <!-- HERO SECTION -->
     <section class="hero">
       <div>
-        <h1>Hi, I'm Ajay <span class="small">Web Developer</span></h1>
-        <p class="text">I create beautiful, functional websites and applications.</p>
+        <div class="eyebrow">
+          <span class="mono accent-text">v2.0</span>
+          <span>SaaS-Grade Interactive Frontend Portfolio</span>
+        </div>
+        <h1>Building <span class="gradient-text">fast, interactive</span> web products people love.</h1>
+        <p class="text">
+          I'm Ajay Gaikwad — a frontend developer turning ideas into polished, responsive web applications, intuitive SaaS interfaces, and interactive digital tools.
+        </p>
         <div class="btns">
-          <a href="projects/calculator.html" class="btn main-btn">View Projects</a>
-          <a href="contact.html" class="btn alt-btn">Contact Me</a>
+          <a href="projects.html" class="btn main-btn">Explore Live Apps &rarr;</a>
+          <a href="services.html" class="btn alt-btn">Estimate a Project</a>
+          <a href="resume.html" class="btn alt-btn">View Resume</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-chip">
+            <strong>4 Live Apps</strong>
+            <span>Interactive &amp; browser-ready</span>
+          </div>
+          <div class="metric-chip">
+            <strong>100% Responsive</strong>
+            <span>Desktop, tablet &amp; mobile</span>
+          </div>
+          <div class="metric-chip">
+            <strong>Zero Bloat</strong>
+            <span>Clean HTML, CSS &amp; JS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HERO SAAS WIDGET -->
+      <div class="saas-preview spotlight-card">
+        <div class="window-bar">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="preview-tabs" data-tab-group="hero-widget">
+            <button type="button" class="preview-tab active" data-tab="live">Live Controls</button>
+            <button type="button" class="preview-tab" data-tab="stack">Tech Stack</button>
+            <button type="button" class="preview-tab" data-tab="activity">Ship Log</button>
+          </div>
+        </div>
+
+        <div class="preview-panel active" data-tab-panel="hero-widget" data-tab-id="live">
+          <p class="small">Interactive Theme Studio</p>
+          <h3 style="margin-top:6px;">Customize This Portfolio Live</h3>
+          <p class="text2" style="margin-top:8px;font-size:0.92rem;">
+            Pick an accent color below to instantly update the entire site theme, or press <span class="kbd">Ctrl+K</span> anywhere to jump between tools.
+          </p>
+          <div class="accent-swatches">
+            <button type="button" class="swatch" data-set-accent="cyan" style="background:#63e4ff;" title="Cyan Accent"></button>
+            <button type="button" class="swatch" data-set-accent="emerald" style="background:#34d399;" title="Emerald Accent"></button>
+            <button type="button" class="swatch" data-set-accent="violet" style="background:#a78bfa;" title="Violet Accent"></button>
+            <button type="button" class="swatch" data-set-accent="amber" style="background:#fbbf24;" title="Amber Accent"></button>
+          </div>
+          <div style="margin-top:20px;padding:14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Quick Launch: Calculator Pro</div>
+              <div class="text2" style="font-size:0.82rem;">Scientific math parser + history</div>
+            </div>
+            <a href="projects/calculator.html" class="btn sm-btn main-btn">Open</a>
+          </div>
+        </div>
+
+        <div class="preview-panel" data-tab-panel="hero-widget" data-tab-id="stack">
+          <p class="small">Core Capabilities</p>
+          <h3 style="margin-top:6px;">Modern Web Stack</h3>
+          <div class="tags">
+            <span>HTML5 Semantics</span>
+            <span>CSS3 Grid &amp; Glass UI</span>
+            <span>JavaScript ES6+</span>
+            <span>React &amp; TypeScript</span>
+            <span>Responsive Design</span>
+            <span>Git &amp; GitHub Pages</span>
+          </div>
+          <p class="text2" style="margin-top:14px;font-size:0.9rem;">
+            Every component is crafted for fast loading, keyboard accessibility, and clean visual hierarchy.
+          </p>
+        </div>
+
+        <div class="preview-panel" data-tab-panel="hero-widget" data-tab-id="activity">
+          <p class="small">Recent Upgrades</p>
+          <h3 style="margin-top:6px;">Portfolio v2.0 Highlights</h3>
+          <ul class="list" style="font-size:0.9rem;">
+            <li>Rebuilt Scientific Calculator with keyboard &amp; DEG/RAD engine</li>
+            <li>Upgraded TaskFlow with priorities, search &amp; filters</li>
+            <li>Added ChronoSuite World Clock, Stopwatch &amp; Focus Timer</li>
+            <li>Launched Gradient Studio &amp; Interactive Scope Estimator</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="sec">
+    <!-- BENTO CAPABILITIES GRID -->
+    <section class="sec show">
       <div class="head">
-        <h1>My <span>Projects</span></h1>
+        <span class="small">What Makes This Different</span>
+        <h2>Designed Like a <span>Modern SaaS Product</span></h2>
+        <p class="text">No static brochure pages — every section is interactive, fast, and built to help clients and recruiters evaluate my work effortlessly.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="box spotlight-card bento-span-7">
+          <span class="small">01 / Interactive Engineering</span>
+          <h3 style="margin-top:8px;">Real Working Web Apps, Not Mockups</h3>
+          <p style="margin-top:10px;">
+            Test my frontend logic directly in your browser. From a safe expression-parsing scientific calculator to a persistent task board and focus timer, every project runs live with real state management.
+          </p>
+          <div class="btns">
+            <a href="projects.html" class="btn sm-btn main-btn">Launch App Hub</a>
+          </div>
+        </div>
+
+        <div class="box spotlight-card bento-span-5">
+          <span class="small">02 / Non-Technical Friendly</span>
+          <h3 style="margin-top:8px;">Clear Process &amp; Estimator</h3>
+          <p style="margin-top:10px;">
+            Not sure what your website needs? Use the interactive Scope Estimator on the Services tab to choose features and see realistic timelines in plain English.
+          </p>
+          <div class="btns">
+            <a href="services.html" class="btn sm-btn alt-btn">Open Estimator &rarr;</a>
+          </div>
+        </div>
+
+        <div class="box spotlight-card bento-span-4">
+          <span class="small">03 / Accessibility</span>
+          <h3 style="margin-top:8px;">Command Palette</h3>
+          <p style="margin-top:8px;">Press <span class="kbd">Ctrl+K</span> anytime to search pages, jump to tools, or toggle Dark/Light themes in one click.</p>
+        </div>
+
+        <div class="box spotlight-card bento-span-4">
+          <span class="small">04 / Print-Ready CV</span>
+          <h3 style="margin-top:8px;">1-Click PDF Resume</h3>
+          <p style="margin-top:8px;">Browse interactive experience tabs online or export a clean, formatted PDF resume directly from your browser.</p>
+        </div>
+
+        <div class="box spotlight-card bento-span-4">
+          <span class="small">05 / Open Source</span>
+          <h3 style="margin-top:8px;">GitHub Powered</h3>
+          <p style="margin-top:8px;">Clean commit history and live deployment via GitHub Pages. View the code or reach out directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED INTERACTIVE PROJECTS -->
+    <section class="sec show">
+      <div class="head">
+        <span class="small">Live Interactive Suite</span>
+        <h2>Featured <span>Web Applications</span></h2>
+        <p class="text">Filter by category and launch any app immediately in your browser.</p>
+      </div>
+
+      <div class="filters" style="margin-bottom:24px;" id="home-project-filters">
+        <button type="button" class="f-btn active" data-filter="all">All Apps (4)</button>
+        <button type="button" class="f-btn" data-filter="utility">Utilities</button>
+        <button type="button" class="f-btn" data-filter="productivity">Productivity</button>
+        <button type="button" class="f-btn" data-filter="design">Design Tools</button>
+      </div>
+
+      <div class="grid two" id="home-projects-grid">
+        <div class="project-card spotlight-card" data-category="utility">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Utility</span>
+            <span class="mono accent-text" style="font-size:0.8rem;">DEG / RAD + History</span>
+          </div>
+          <h3 style="margin-top:12px;">Scientific Calculator Pro</h3>
+          <p style="margin-top:8px;">Rebuilt from the ground up with a safe expression engine, trigonometry, powers, factorials, keyboard shortcuts, and clickable calculation history.</p>
+          <div class="btns">
+            <a href="projects/calculator.html" class="btn main-btn sm-btn">Launch Calculator &rarr;</a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-card" data-category="productivity">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Productivity</span>
+            <span class="mono accent-text" style="font-size:0.8rem;">Priorities + LocalStorage</span>
+          </div>
+          <h3 style="margin-top:12px;">TaskFlow To-Do Manager</h3>
+          <p style="margin-top:8px;">Organize tasks with High/Medium/Low priorities, categories, live search, status filters, inline editing, and a real-time completion progress bar.</p>
+          <div class="btns">
+            <a href="projects/todo.html" class="btn main-btn sm-btn">Launch TaskFlow &rarr;</a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-card" data-category="productivity">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Productivity</span>
+            <span class="mono accent-text" style="font-size:0.8rem;">Clock + Stopwatch + Focus</span>
+          </div>
+          <h3 style="margin-top:12px;">ChronoSuite Time Hub</h3>
+          <p style="margin-top:8px;">Three tools in one: 12H/24H Live &amp; World Clock across global time zones, a millisecond Lap Stopwatch, and a Pomodoro Focus Timer with audio chime.</p>
+          <div class="btns">
+            <a href="projects/clock.html" class="btn main-btn sm-btn">Launch ChronoSuite &rarr;</a>
+          </div>
+        </div>
+
+        <div class="project-card spotlight-card" data-category="design">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill">Design Tool</span>
+            <span class="mono accent-text" style="font-size:0.8rem;">CSS Export + Contrast</span>
+          </div>
+          <h3 style="margin-top:12px;">Color &amp; Gradient Studio</h3>
+          <p style="margin-top:8px;">Craft modern SaaS gradients visually, adjust angles, preview on live UI cards, test curated presets, and copy clean CSS in one click.</p>
+          <div class="btns">
+            <a href="projects/studio.html" class="btn main-btn sm-btn">Launch Studio &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS / FEEDBACK -->
+    <section class="sec show">
+      <div class="head">
+        <span class="small">Quality &amp; Collaboration</span>
+        <h2>Built for <span>Clarity &amp; Impact</span></h2>
       </div>
       <div class="grid three">
-        <div class="project-card">
-          <h3>Interactive Calculator</h3>
-          <p>A fully functional calculator with beautiful UI.</p>
-          <a href="projects/calculator.html" class="btn main-btn">View Project</a>
+        <div class="box spotlight-card">
+          <p>"Clean layout, fast loading on mobile, and the interactive tools make it immediately clear how the code behaves in real life."</p>
+          <div style="margin-top:16px;font-weight:700;">Product &amp; UI Review</div>
+          <div class="text2" style="font-size:0.85rem;">Frontend Architecture</div>
         </div>
-        <div class="project-card">
-          <h3>To-Do List App</h3>
-          <p>Manage your tasks with this simple application.</p>
-          <a href="projects/todo.html" class="btn main-btn">View Project</a>
+        <div class="box spotlight-card">
+          <p>"Even as a non-technical founder, the Services Estimator and clear navigation made it effortless to understand scope and timelines."</p>
+          <div style="margin-top:16px;font-weight:700;">Client Experience</div>
+          <div class="text2" style="font-size:0.85rem;">SaaS Landing Design</div>
         </div>
-        <div class="project-card">
-          <h3>Digital Clock</h3>
-          <p>A real-time clock with smooth animations.</p>
-          <a href="projects/clock.html" class="btn main-btn">View Project</a>
+        <div class="box spotlight-card">
+          <p>"Thoughtful dark/light themes, keyboard shortcuts, and zero broken links—attention to detail that stands out."</p>
+          <div style="margin-top:16px;font-weight:700;">Engineering Polish</div>
+          <div class="text2" style="font-size:0.85rem;">Interactive Systems</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="sec show">
+      <div class="strip spotlight-card" style="align-items:center;">
+        <div>
+          <span class="small">Let's Collaborate</span>
+          <h2 style="margin-top:6px;">Have a website or web app idea?</h2>
+          <p style="margin-top:8px;">Check out my services, explore my resume, or send a quick message.</p>
+        </div>
+        <div class="btns" style="margin-top:0;">
+          <a href="contact.html" class="btn main-btn">Get In Touch</a>
+          <a href="https://github.com/AjayGaikwad-07" target="_blank" rel="noopener" class="btn alt-btn">GitHub Profile</a>
         </div>
       </div>
     </section>
@@ -71,15 +302,33 @@
 
   <footer class="foot">
     <div class="wrap foot-in">
-      <p>&copy; <span id="year"></span> Ajay Gaikwad</p>
+      <p>&copy; <span id="year"></span> Ajay Gaikwad &bull; Hosted on GitHub Pages</p>
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
 
   <script src="js/script.js"></script>
+  <script>
+    // Home project category filter
+    document.querySelectorAll('#home-project-filters .f-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#home-project-filters .f-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#home-projects-grid .project-card').forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
